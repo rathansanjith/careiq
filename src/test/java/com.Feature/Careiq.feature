@@ -10,28 +10,24 @@ Then User click the signIn to Clinic Console
 
 
 Examples:
-|email                      ||Password|
-|hospitaladmin1@careiq.local||            |
-|                           ||Password123!|
-|hospital@careiq.local      ||Password123!|
-|testadmin1@careiq.local    ||Password123!|
-|hospitaladmin1@careiq.local||Password    |
-|hospitaladmin1@careiq.local||Password123!|
+|email                           ||Password|
+|test.hospitaladmin1@careiq.local||            |
+|testadmin1@careiq.local    |     |Password123!|
+|hospitaladmin1@careiq.local|     |Password    |
+|test.hospitaladmin1@careiq.local||Password123!|
 
+Scenario Outline: Verify Dashboard Appointment Module
 
-
-Scenario Outline: Forgot Password Functiolality
-
-Given User launches the Application URL 
-And User click the forgot password 
-And User Redirect to Reset password page 
-And User enters Registered emailID as "<emailId>"
-And User choose verification Delivery method 
-Then User clicks Send password Reset Instruction option 
-
-Examples:
-|emailId                    |
-|hospitaladmin1@careiq.local|
+Given User is logged into CareIQ application
+When User clicks Dashboard 
+And User clicks View Details of first appointment 
+And User scrolls down in appointment details 
+And User verify  Cancel Appointment button is displayed 
+And User closes appointment details 
+And User selects Cardiology to view any Appointment is Booked for Today 
+And User selects Internal Med to view any Appointment is Booked for Today 
+And User selects pediatrics to view any Appointment is Booked for Today 
+Then User should be able to view the pediatrics appointments 
 
 
 Scenario Outline: Verify appointment calendar
@@ -42,7 +38,7 @@ And User changes Grid View to Roster Table
 And User changes Week view to Month view 
 And User scrolls down to Providers section 
 And User selected Peds provider 
-And User select appointment date "18"
+And User select appointment date "25"
 Then User should see the selected appointment date 
 
 
@@ -89,4 +85,21 @@ And User select the Suspended users
 And User should see the user Suspended records 
 And User clicks The Roles and Permissions 
 Then User should see the Users & Role Access Control 
+
+
+
+
+Scenario Outline: Forgot Password Functiolality
+
+Given User launches the Application URL 
+And User click the forgot password 
+And User Redirect to Reset password page 
+And User enters Registered emailID as "<emailId>"
+And User choose verification Delivery method 
+Then User clicks Send password Reset Instruction option 
+
+Examples:
+|emailId                    |
+|hospitaladmin1@careiq.local|
+
 

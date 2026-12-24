@@ -18,7 +18,7 @@ public class Baseclass {
 	 	
 	 	public static WebDriver LaunchBrowser() {
 	 		driver = new ChromeDriver();
-	 		driver.get("https://d1dw3peph3ntui.cloudfront.net/app/dashboard");
+	 		driver.get("https://d184w9ylaciaen.cloudfront.net/auth/login");
 	 		driver.manage().window().maximize();
 	 		driver.manage().deleteAllCookies();
 	 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));

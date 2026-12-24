@@ -59,53 +59,61 @@ public class stepDefinition extends Baseclass{
 	
 	}
 
-	//Forgot password 
+	// Dashboard
 	
-	@Given("User launches the Application URL")
-	public void user_launches_the_application_url() {
-	    Baseclass.LaunchBrowser();
+	
+	@When("User clicks Dashboard")
+	public void user_clicks_dashboard() {
 	    
-	    details = new pomclass(driver);
+		wait.until(ExpectedConditions.elementToBeClickable(details.dashboard)).click();
 	}
-	@Given("User click the forgot password")
-	public void user_click_the_forgot_password() {
-	    click(details.ForgotPassword);
-	}
-	@Given("User Redirect to Reset password page")
-	public void user_redirect_to_reset_password_page() {
-
-		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+	@When("User clicks View Details of first appointment")
+	public void user_clicks_view_details_of_first_appointment() {
 		
-		wait.until(ExpectedConditions.visibilityOf(details.resetPasswordHeading));
+		wait.until(ExpectedConditions.elementToBeClickable(details.viewDetails)).click();
 	}
-	@Given("User enters Registered emailID as {string}")
-	public void user_enters_registered_email_id_as(String emailId) {
-		
-	    WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+	@When("User scrolls down in appointment details")
+	public void user_scrolls_down_in_appointment_details() {
 	    
-	    WebElement email = wait.until(ExpectedConditions.elementToBeClickable(details.resetEmail));
-	    email.clear();
-	    email.sendKeys(emailId);
+		wait.until(ExpectedConditions.visibilityOf(details.cancelAppointment));
+		
+		((org.openqa.selenium.JavascriptExecutor)driver).executeScript("window.scrollBy(0,100);");
 	}
-	@Given("User choose verification Delivery method")
-	public void user_choose_verification_delivery_method() {
+	@When("User verify  Cancel Appointment button is displayed")
+	public void user_verify_cancel_appointment() {
+	   
+		wait.until(ExpectedConditions.visibilityOf(details.cancelAppointment));
 		
-		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+		System.out.println("Cancel Appointment button is displayed");
+	}
+	@When("User closes appointment details")
+	public void user_closes_appointment_details() {
+	   
+		wait.until(ExpectedConditions.elementToBeClickable(details.cancelAppointment)).click();
+	}
+	@When("User selects Cardiology to view any Appointment is Booked for Today")
+	public void user_selects_cardiology_to_view_any_appointment_is_booked_for_today() {
+	    
+		wait.until(ExpectedConditions.elementToBeClickable(details.cardiology)).click();
+	}
+	@When("User selects Internal Med to view any Appointment is Booked for Today")
+	public void user_selects_internal_med_to_view_any_appointment_is_booked_for_today() {
+	    
+		wait.until(ExpectedConditions.elementToBeClickable(details.internalMed)).click();
+	}
+	@When("User selects pediatrics to view any Appointment is Booked for Today")
+	public void user_selects_pediatrics_to_view_any_appointment_is_booked_for_today() {
+	    
+		wait.until(ExpectedConditions.elementToBeClickable(details.pediatrics)).click();
+	}
+	@Then("User should be able to view the pediatrics appointments")
+	public void user_should_be_able_to_view_the_pediatrics_appointments() {
+	   
+		wait.until(ExpectedConditions.elementToBeClickable(details.pediatrics));
 		
-		WebElement method = wait.until(ExpectedConditions.elementToBeClickable(details.encrypted));
-		
-		method.click();
+		System.out.println("Pediatrics selected successfully");
 	}
 	
-	@Then("User clicks Send password Reset Instruction option")
-	public void user_clicks_send_password_reset_instruction_option() {
-	    
-		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
-		
-		WebElement send =wait.until(ExpectedConditions.elementToBeClickable(details.sendResetInstructions));
-		
-		send.click();
-	}
 	
 	//appointments calendar
 	
@@ -124,15 +132,18 @@ public class stepDefinition extends Baseclass{
 	}
 	@When("User changes Grid View to Roster Table")
 	public void user_changes_grid_view_to_roster_table() {
+		
 	    wait.until(ExpectedConditions.elementToBeClickable(details.rosterTable)).click();
 	}
 	@When("User changes Week view to Month view")
 	public void user_changes_week_view_to_month_view() {
+		
 	   wait.until(ExpectedConditions.elementToBeClickable(details.monthView)).click();
 	   
 	}
 	@When("User scrolls down to Providers section")
 	public void user_scrolls_down_to_providers_section() {
+		
            ((org.openqa.selenium.JavascriptExecutor)driver).executeScript("window.scrollBy(0,100);");
 	}
 	@When("User selected Peds provider")
@@ -182,9 +193,8 @@ public class stepDefinition extends Baseclass{
 	@When("User enters primary mobile number as {string}")
 	public void user_enters_primary_mobile_number_as_number(String number) {
 	  
-		WebElement mobile = wait.until(ExpectedConditions.visibilityOf(details.mobileNumber));
-		mobile.sendKeys(number);
-		
+	 wait.until(ExpectedConditions.visibilityOf(details.mobileNumber)).sendKeys(number);
+				
 	}
 	@When("User select Tamil language")
 	public void user_select_tamil_language() {

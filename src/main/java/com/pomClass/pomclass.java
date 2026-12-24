@@ -7,9 +7,9 @@ import org.openqa.selenium.support.PageFactory;
 
 public class pomclass {
 
-    WebDriver driver;
+    //WebDriver driver;
 	public pomclass(WebDriver driver) {
-		this.driver = driver;
+		//this.driver = driver;
 		PageFactory.initElements(driver,this);
 	}
 	
@@ -26,6 +26,31 @@ public class pomclass {
 	
 	@FindBy(xpath="//button[@type='submit']")
 	public WebElement signIn;
+	
+	//Dashboard 
+	
+	@FindBy(xpath="//span[normalize-space()='Dashboard']")
+	public WebElement dashboard;
+	
+	@FindBy(xpath="//button[normalize-space()='View Details']")
+	public WebElement viewDetails;
+	
+	@FindBy(xpath="//span[normalize-space()='Cancel appointment']")
+	public WebElement cancelAppointment;
+	
+	@FindBy(xpath="//button[@aria-label='Close']//*[name()='svg']")
+	public WebElement closeAppointment;
+	
+	@FindBy(xpath="//button[normalize-space()='Cardiology']")
+	public WebElement cardiology;
+	
+	@FindBy(xpath="//button[normalize-space()='Internal Med']")
+	public WebElement internalMed;
+	
+	@FindBy(xpath="//button[normalize-space()='Pediatrics']")
+	public WebElement pediatrics;
+	
+	
 	
 	//ForgotPassword
 	
@@ -46,7 +71,7 @@ public class pomclass {
 	
 	//Appointments
 
-	@FindBy(xpath="//span[normalize-space()='Appointments']")
+	@FindBy(xpath="//*[normalize-space()='Appointments']")
 	public WebElement appointments;
 	
 	@FindBy(xpath="//button[normalize-space()='Roster Table']")
@@ -72,16 +97,16 @@ public class pomclass {
 	@FindBy(xpath="//button[normalize-space()='Register New Patient']")
 	public WebElement registerPatient;
 	
-	@FindBy(xpath="//input[@id=':r31:']")
+	@FindBy(xpath="//input[@name='name']")
 	public WebElement fullName;
 	
-	@FindBy(xpath="//input[@id=':r32:']")
+	@FindBy(xpath="//input[@name='dateOfBirth']")
 	public WebElement dob;
 	
-	@FindBy(xpath="//input[@id=':r33:']")
+	@FindBy(xpath="//input[@name='bloodGroup']")
 	public WebElement bloodGroup;
 	
-	@FindBy(xpath="//input[@id=':r34:']")
+	@FindBy(xpath="//input[@name='phone']")
 	public WebElement mobileNumber;
 	
 	@FindBy(xpath="//button[normalize-space()='Tamil']")
@@ -91,7 +116,7 @@ public class pomclass {
 	public WebElement savePatient;
 	
 	
-	@FindBy(xpath="//p[normalize-space()='KumarVasanth']")
+	@FindBy(xpath="//p[normalize-space()='Arivalagan']")
 	public WebElement firstPatient;
 	
 	@FindBy(xpath="//span[normalize-space()='2. Appointment History']")
