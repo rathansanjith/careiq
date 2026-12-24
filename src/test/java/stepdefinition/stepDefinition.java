@@ -317,5 +317,55 @@ public class stepDefinition extends Baseclass{
 		System.out.println("User should see the Users & Role Access Control");
 		
 	}
+	
+	
+//Forgot password
+	
+	
+	@Given("User launches the Application URL")
+	public void user_launches_the_application_url() {
+	    Baseclass.LaunchBrowser();
+	    
+	    details = new pomclass(driver);
+	}
+	@Given("User click the forgot password")
+	public void user_click_the_forgot_password() {
+	    click(details.ForgotPassword);
+	}
+	@Given("User Redirect to Reset password page")
+	public void user_redirect_to_reset_password_page() {
+
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+		
+		wait.until(ExpectedConditions.visibilityOf(details.resetPasswordHeading));
+	}
+	@Given("User enters Registered emailID as {string}")
+	public void user_enters_registered_email_id_as(String emailId) {
+		
+	    WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+	    
+	    WebElement email = wait.until(ExpectedConditions.elementToBeClickable(details.resetEmail));
+	    email.clear();
+	    email.sendKeys(emailId);
+	}
+	@Given("User choose verification Delivery method")
+	public void user_choose_verification_delivery_method() {
+		
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+		
+		WebElement method = wait.until(ExpectedConditions.elementToBeClickable(details.encrypted));
+		
+		method.click();
+	}
+	
+	@Then("User clicks Send password Reset Instruction option")
+	public void user_clicks_send_password_reset_instruction_option() {
+	    
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+		
+		WebElement send =wait.until(ExpectedConditions.elementToBeClickable(details.sendResetInstructions));
+		
+		send.click();
+	}
 
 }

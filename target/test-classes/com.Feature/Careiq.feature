@@ -87,6 +87,12 @@ And User clicks The Roles and Permissions
 Then User should see the Users & Role Access Control 
 
 
+Scenario Outline: User SignOut CareIq Applications
+
+Given User is logged into CareIQ application
+When User clicks Profile Dropdown 
+And User verifies Profile Name 
+Then User clicks Sign Out 
 
 
 Scenario Outline: Forgot Password Functiolality
