@@ -55,12 +55,12 @@ And User select Tamil language
 And User clicks Save Patient Only 
 And User navigates back to patients page
 And User Opens first patient 
-Then  User clicks Appointment History  
+Then User clicks Appointment History  
 
 
 Examples:
-|name|  |date      | |bloodgroup| |number|
-|Qwerasw||21/02/2024| |B+|        |9090909090|
+|name   ||date      ||bloodgroup| |number    |
+|Qwerasw||21/02/2024||B+        | |9090909090|
 
 
 Scenario Outline: Verify Doctor Leave Block and slot Templates
@@ -85,15 +85,15 @@ And User select the Suspended users
 And User should see the user Suspended records 
 And User clicks The Roles and Permissions 
 Then User should see the Users & Role Access Control 
-
-
-Scenario Outline: User SignOut CareIq Applications
-
-Given User is logged into CareIQ application
-When User clicks Profile Dropdown 
-And User verifies Profile Name 
-Then User clicks Sign Out 
-
+ 
+Scenario Outline: verify checkin details 
+Given User is logged into CareIQ application successfully 
+When User clicks Check in from the menu 
+And User clicks Pending tab and views pending details 
+And User changes Showing Today to All Dates 
+And User clicks View for the first No-show appointment 
+And User views the NO-show details 
+Then User close the NO-show details 
 
 Scenario Outline: Forgot Password Functiolality
 

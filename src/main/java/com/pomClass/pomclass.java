@@ -38,7 +38,7 @@ public class pomclass {
 	@FindBy(xpath="//span[normalize-space()='Cancel appointment']")
 	public WebElement cancelAppointment;
 	
-	@FindBy(xpath="//button[@aria-label='Close']//*[name()='svg']")
+	@FindBy(xpath="//button[@aria-label='Close']")
 	public WebElement closeAppointment;
 	
 	@FindBy(xpath="//button[normalize-space()='Cardiology']")
@@ -160,6 +160,24 @@ public class pomclass {
 	
 	@FindBy(xpath="//button[normalize-space()='Roles & Permissions']")
 	public WebElement rolesPermissions;
+
 	
+	@FindBy(xpath="//span[normalize-space()='Check-in']")
+	public WebElement checkIn;
+	
+	@FindBy(xpath="//button[normalize-space()='Pending (0)']")
+	public WebElement pendingTab;
+	
+	@FindBy(xpath="//button[normalize-space()='Showing: Today']")
+	public WebElement showingToday;
+
+	@FindBy(xpath="//button[normalize-space()='Showing: All Dates']")
+	public WebElement allDate;
+	
+	@FindBy(xpath="")
+	public WebElement firstNoShowview;
+	
+	@FindBy(xpath="")
+	public WebElement viewclose;
 }
 

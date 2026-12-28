@@ -72,13 +72,13 @@ public class stepDefinition extends Baseclass{
 		
 		wait.until(ExpectedConditions.elementToBeClickable(details.viewDetails)).click();
 	}
-	@When("User scrolls down in appointment details")
-	public void user_scrolls_down_in_appointment_details() {
+	//@When("User scrolls down in appointment details")
+	//public void user_scrolls_down_in_appointment_details() {
 	    
-		wait.until(ExpectedConditions.visibilityOf(details.cancelAppointment));
+		//wait.until(ExpectedConditions.visibilityOf(details.cancelAppointment));
 		
-		((org.openqa.selenium.JavascriptExecutor)driver).executeScript("window.scrollBy(0,100);");
-	}
+		//((org.openqa.selenium.JavascriptExecutor)driver).executeScript("window.scrollBy(0,100);");
+	//}
 	@When("User verify  Cancel Appointment button is displayed")
 	public void user_verify_cancel_appointment() {
 	   
@@ -89,7 +89,7 @@ public class stepDefinition extends Baseclass{
 	@When("User closes appointment details")
 	public void user_closes_appointment_details() {
 	   
-		wait.until(ExpectedConditions.elementToBeClickable(details.cancelAppointment)).click();
+		wait.until(ExpectedConditions.elementToBeClickable(details.closeAppointment)).click();
 	}
 	@When("User selects Cardiology to view any Appointment is Booked for Today")
 	public void user_selects_cardiology_to_view_any_appointment_is_booked_for_today() {
@@ -214,7 +214,7 @@ public class stepDefinition extends Baseclass{
 		    
 	driver.navigate().back();
 			
-	wait.until(ExpectedConditions.visibilityOf(details.patients));
+	wait.until(ExpectedConditions.visibilityOf(details.patients)).click();
 		}
 	
 	@When("User Opens first patient")
@@ -225,6 +225,8 @@ public class stepDefinition extends Baseclass{
 	@When("User clicks Appointment History")
 	public void user_clicks_appointment_history() {
 	    wait.until(ExpectedConditions.elementToBeClickable(details.appointmentHistory)).click();
+	    System.out.println("Patient Appointment History opened successfully");
+	    
 	}
 	
 	//Doctors
@@ -316,6 +318,38 @@ public class stepDefinition extends Baseclass{
 	    
 		System.out.println("User should see the Users & Role Access Control");
 		
+	}
+	
+	//CheckIn 
+	
+	
+	@Given("User is logged into CareIQ application successfully")
+	public void user_is_logged_into_care_iq_application_successfully() {
+	    
+	}
+	@When("User clicks Check in from the menu")
+	public void user_clicks_check_in_from_the_menu() {
+	    
+	}
+	@When("User clicks Pending tab and views pending details")
+	public void user_clicks_pending_tab_and_views_pending_details() {
+	   
+	}
+	@When("User changes Showing Today to All Dates")
+	public void user_changes_showing_today_to_all_dates() {
+	    
+	}
+	@When("User clicks View for the first No-show appointment")
+	public void user_clicks_view_for_the_first_no_show_appointment() {
+	    
+	}
+	@When("User views the NO-show details")
+	public void user_views_the_no_show_details() {
+	    
+	}
+	@Then("User close the NO-show details")
+	public void user_close_the_no_show_details() {
+	    
 	}
 	
 	
