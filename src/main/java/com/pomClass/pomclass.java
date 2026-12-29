@@ -11,6 +11,8 @@ public class pomclass {
 	public pomclass(WebDriver driver) {
 		//this.driver = driver;
 		PageFactory.initElements(driver,this);
+		
+		
 	}
 	
 	//Login 
@@ -161,23 +163,24 @@ public class pomclass {
 	@FindBy(xpath="//button[normalize-space()='Roles & Permissions']")
 	public WebElement rolesPermissions;
 
+	//CheckIn 
 	
 	@FindBy(xpath="//span[normalize-space()='Check-in']")
 	public WebElement checkIn;
 	
-	@FindBy(xpath="//button[normalize-space()='Pending (0)']")
-	public WebElement pendingTab;
+	//@FindBy(xpath="//button[normalize-space()='Pending (1)']")
+	//public WebElement pendingTab;
 	
 	@FindBy(xpath="//button[normalize-space()='Showing: Today']")
 	public WebElement showingToday;
 
 	@FindBy(xpath="//button[normalize-space()='Showing: All Dates']")
-	public WebElement allDate;
+	public WebElement allDates;
 	
 	@FindBy(xpath="")
 	public WebElement firstNoShowview;
 	
 	@FindBy(xpath="")
-	public WebElement viewclose;
+	public WebElement closeButton;
 }
 

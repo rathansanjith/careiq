@@ -327,32 +327,45 @@ public class stepDefinition extends Baseclass{
 	public void user_is_logged_into_care_iq_application_successfully() {
 	    
 	}
-	@When("User clicks Check in from the menu")
-	public void user_clicks_check_in_from_the_menu() {
+	
+	@When("User clicks CheckIn  menu")
+	public void user_clicks_check_in_menu() {
 	    
-	}
-	@When("User clicks Pending tab and views pending details")
-	public void user_clicks_pending_tab_and_views_pending_details() {
-	   
+		wait.until(ExpectedConditions.elementToBeClickable(details.checkIn)).click();
 	}
 	@When("User changes Showing Today to All Dates")
 	public void user_changes_showing_today_to_all_dates() {
+	    wait.until(ExpectedConditions.elementToBeClickable(details.showingToday)).click();
+	    
+	    wait.until(ExpectedConditions.elementToBeClickable(details.allDates)).click();
 	    
 	}
-	@When("User clicks View for the first No-show appointment")
-	public void user_clicks_view_for_the_first_no_show_appointment() {
+	@When("User scroll down to view all appointment records")
+	public void user_scroll_down_to_view_all_appointment_records() {
 	    
+	}
+	@When("User scroll back to top")
+	public void user_scroll_back_to_top() {
+	    
+	}
+	@When("User click to view the first No-Show")
+	public void user_click_to_view_the_first_no_show() {
+		
+		wait.until(ExpectedConditions.elementToBeClickable(details.firstNoShowview)).click();
 	}
 	@When("User views the NO-show details")
 	public void user_views_the_no_show_details() {
 	    
 	}
-	@Then("User close the NO-show details")
-	public void user_close_the_no_show_details() {
-	    
+	@Then("User click Close button")
+	public void user_click_close_button() {
+				
+				wait.until(ExpectedConditions.elementToBeClickable(details.closeButton)).click();
+				
+				System.out.println("Appointment details closed successfully");
+				
 	}
-	
-	
+
 //Forgot password
 	
 	

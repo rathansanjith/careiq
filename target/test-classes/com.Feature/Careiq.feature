@@ -88,12 +88,14 @@ Then User should see the Users & Role Access Control
  
 Scenario Outline: verify checkin details 
 Given User is logged into CareIQ application successfully 
-When User clicks Check in from the menu 
-And User clicks Pending tab and views pending details 
+When User clicks CheckIn  menu 
 And User changes Showing Today to All Dates 
-And User clicks View for the first No-show appointment 
+And User scroll down to view all appointment records  
+And User scroll back to top
+And User click to view the first No-Show  
 And User views the NO-show details 
-Then User close the NO-show details 
+Then User click Close button 
+
 
 Scenario Outline: Forgot Password Functiolality
 

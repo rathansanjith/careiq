@@ -38,14 +38,17 @@ public class Baseclass {
 	 		
 	 	}
 	 	
-	 	public void click(WebElement element) {
-	 		wait.until(ExpectedConditions.elementToBeClickable(element));
-	 		element.click();
-	 	}
+	 	public void waitForClickable(WebElement element) {
+	        wait.until(ExpectedConditions.elementToBeClickable(element));
+	    }
 	 	
 	 	public void getText(WebElement element) {
 	 		wait.until(ExpectedConditions.visibilityOf(element));
 	 		element.getText();
 	 		
+	 	}
+	 	
+	 	public void click(WebElement element) {
+	        wait.until(ExpectedConditions.elementToBeClickable(element)).click();
 	 	}
 }
