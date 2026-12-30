@@ -181,9 +181,7 @@ public class stepDefinition extends Baseclass{
 	@When("User enters date of birth {string}")
 	public void user_enters_date_of_birth(String date) {
 	   
-		WebElement dob = wait.until(ExpectedConditions.visibilityOf(details.dob));
-		LocalDate parsedDate = LocalDate.parse(date,DateTimeFormatter.ofPattern("dd/MM/yyy"));
-		dob.sendKeys(parsedDate.toString());
+		wait.until(ExpectedConditions.visibilityOf(details.dob)).sendKeys(date);
 	}
 	@When("User enter blood group as {string}")
 	public void user_enter_blood_group_as(String bloodgroup) {
@@ -325,37 +323,35 @@ public class stepDefinition extends Baseclass{
 	
 	@Given("User is logged into CareIQ application successfully")
 	public void user_is_logged_into_care_iq_application_successfully() {
-	    
+	    details = new pomclass(driver);
 	}
 	
 	@When("User clicks CheckIn  menu")
 	public void user_clicks_check_in_menu() {
+	    wait.until(ExpectedConditions.elementToBeClickable(details.checkIn)).click();
 	    
-		wait.until(ExpectedConditions.elementToBeClickable(details.checkIn)).click();
+	    wait.until(ExpectedConditions.visibilityOf(details.checkInHeading));
 	}
 	@When("User changes Showing Today to All Dates")
 	public void user_changes_showing_today_to_all_dates() {
-	    wait.until(ExpectedConditions.elementToBeClickable(details.showingToday)).click();
-	    
-	    wait.until(ExpectedConditions.elementToBeClickable(details.allDates)).click();
-	    
-	}
-	@When("User scroll down to view all appointment records")
-	public void user_scroll_down_to_view_all_appointment_records() {
+	    wait.until(ExpectedConditions.elementToBeClickable(details.showingToday));
+	    click(details.showingToday);
+	   
+	    wait.until(ExpectedConditions.elementToBeClickable(details.allDates));
+	    click(details.allDates);
 	    
 	}
-	@When("User scroll back to top")
-	public void user_scroll_back_to_top() {
-	    
-	}
+	
 	@When("User click to view the first No-Show")
 	public void user_click_to_view_the_first_no_show() {
+		click(details.firstNoShowview);
 		
-		wait.until(ExpectedConditions.elementToBeClickable(details.firstNoShowview)).click();
 	}
 	@When("User views the NO-show details")
 	public void user_views_the_no_show_details() {
 	    
+		wait.until(ExpectedConditions.visibilityOf(details.closeButton));
+		System.out.println("NO-Show details displayed");
 	}
 	@Then("User click Close button")
 	public void user_click_close_button() {

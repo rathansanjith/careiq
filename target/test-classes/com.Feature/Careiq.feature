@@ -18,7 +18,7 @@ Examples:
 
 Scenario Outline: Verify Dashboard Appointment Module
 
-Given User is logged into CareIQ application
+Given User is logged into CareIQ application successfully
 When User clicks Dashboard 
 And User clicks View Details of first appointment 
 And User scrolls down in appointment details 
@@ -32,7 +32,7 @@ Then User should be able to view the pediatrics appointments
 
 Scenario Outline: Verify appointment calendar
 
-Given User is logged into CareIQ application 
+Given User is logged into CareIQ application successfully
 When User clicks the Appoinments menu 
 And User changes Grid View to Roster Table 
 And User changes Week view to Month view 
@@ -44,7 +44,7 @@ Then User should see the selected appointment date
 
 Scenario Outline: Register new patient and verify appoinment history
 
-Given User is logged into CareIQ application
+Given User is logged into CareIQ application successfully
 When User clicks Patients 
 And User click Register New Patient 
 And User enters patient name "<name>"
@@ -57,6 +57,12 @@ And User navigates back to patients page
 And User Opens first patient 
 Then User clicks Appointment History  
 
+Scenario Outline: Export first five patients 
+
+Given User is logged into CareIQ application successfully
+When User clicks Patients 
+And User select first 5 patients 
+Then User clicks Export Roster CSV 
 
 Examples:
 |name   ||date      ||bloodgroup| |number    |
@@ -65,7 +71,7 @@ Examples:
 
 Scenario Outline: Verify Doctor Leave Block and slot Templates
 
-Given User is logged into CareIQ application
+Given User is logged into CareIQ application successfully
 When User clicks the Doctors menu 
 And User opens the San Francisco doctor 
 And User clicks Leave and Blocks 
@@ -74,7 +80,7 @@ And User clicks Slot Templates
 Then User should see slot Template Section 
 
 Scenario Outline: Verify Audit Compliance and User Roles Permissions
-Given User is logged into CareIQ application
+Given User is logged into CareIQ application successfully
 When User clicks Setting menu 
 And User clicks Audit and Compliance 
 And User select Last 7 Days 
@@ -90,8 +96,6 @@ Scenario Outline: verify checkin details
 Given User is logged into CareIQ application successfully 
 When User clicks CheckIn  menu 
 And User changes Showing Today to All Dates 
-And User scroll down to view all appointment records  
-And User scroll back to top
 And User click to view the first No-Show  
 And User views the NO-show details 
 Then User click Close button 

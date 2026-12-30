@@ -14,7 +14,8 @@ public class Baseclass {
 	 	public static WebDriver driver;
 	 	public static WebDriverWait wait;
 
-	 	
+	 	//Baseclass.LaunchBrowser();
+	 	//details = new pomclass(driver);
 	 	
 	 	public static WebDriver LaunchBrowser() {
 	 		driver = new ChromeDriver();
@@ -29,7 +30,7 @@ public class Baseclass {
 	 	
 	 	public static void QuitBrowser() {
 	 		driver.quit();
-	 	}
+	 	 }
 	 	
 	 	public void sendKeys(WebElement element,String value) {
 	 		wait.until(ExpectedConditions.visibilityOf(element));

@@ -168,8 +168,8 @@ public class pomclass {
 	@FindBy(xpath="//span[normalize-space()='Check-in']")
 	public WebElement checkIn;
 	
-	//@FindBy(xpath="//button[normalize-space()='Pending (1)']")
-	//public WebElement pendingTab;
+	@FindBy(xpath="//*[contains(text(),'Patient Check-in & Intake Control Tower')]")
+	public WebElement checkInHeading;
 	
 	@FindBy(xpath="//button[normalize-space()='Showing: Today']")
 	public WebElement showingToday;
@@ -177,10 +177,10 @@ public class pomclass {
 	@FindBy(xpath="//button[normalize-space()='Showing: All Dates']")
 	public WebElement allDates;
 	
-	@FindBy(xpath="")
+	@FindBy(xpath="(//button[normalize-space()='View'])[1]")
 	public WebElement firstNoShowview;
 	
-	@FindBy(xpath="")
+	@FindBy(xpath="//button[normalize-space()='Close']")
 	public WebElement closeButton;
 }
 

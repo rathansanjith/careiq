@@ -19,7 +19,7 @@ import io.cucumber.junit.CucumberOptions;
 						
 		)
 
-public class TestRunner extends Baseclass  {
+public class TestRunner extends Baseclass {
 
 	@BeforeClass
 	public static void setup() {
